@@ -1,0 +1,260 @@
+body{
+    font-family: "Plus Jakarta Sans", sans-serif !important;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.container{
+    flex: 1;
+}
+
+i{
+    font-size:150%;
+}
+
+/* Navbar */
+.navbar{
+    height: 5rem;
+    background-color:rgb(255, 255, 255);
+}
+
+.fa-route {
+    color: brown;
+    font-size: 2rem;
+}
+
+.nav-link{
+    color: #222222 !important;
+}
+
+/* search bar style */
+.search-btn{
+    background-color: brown;
+    color: white;
+    border-radius: 25px;
+    padding: 0 1rem 0 1rem;
+}
+
+.search-inp{
+    border-radius: 25px;
+    padding: 1 3rem 1 3rem;
+}
+
+.explore{
+    margin-right: 10rem;
+}
+
+.d-flex{
+    display: flex;
+    margin-inline: auto;
+}
+
+/* filter style */
+
+.filters{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    width: 100%;
+    padding: 10px 0;
+    
+}
+
+.scrollableFilters::-webkit-scrollbar {
+    display: none;
+}
+
+.filter i{
+    font-size: 20px;
+}
+   
+.filter p{
+    font-size: 0.75rem;
+}
+
+.filter{
+    text-align: center;
+    margin-top: 2rem;
+    margin-right: 3rem;
+    opacity: 0.7;
+    transition: opacity 0.3s ease;
+}
+
+.filter:hover{
+    opacity: 1;
+    cursor: pointer;
+}
+
+.tax-info{
+    display: none;
+}
+
+.tax-switch{
+    border: 1px solid black;
+    border-radius: 1rem;
+    height: 3.25rem;
+    padding: 1rem;
+    margin-left: 3rem;
+    display: flex;
+    align-items: center;
+    font-size: 1rem;
+    white-space: nowrap; 
+}
+
+@media (max-width: 768px) {
+    .tax-switch {
+        font-size: 0.70rem;
+        height: 2.5rem;
+        padding: 0.5rem;
+        margin-left: 0.5rem;
+    }
+}
+
+.scrollableFilters{
+    display: flex;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+} 
+   
+   
+.demo{
+    display: flex;
+    width: 100%;
+    overflow-x: auto;
+    white-space: nowrap;
+    scroll-behavior: smooth;
+    align-items: center;
+}
+
+.scroll-btn {
+    height: 2rem;
+    width: 3rem;
+    background-color: transparent;
+    border: 1px solid #ccc;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+    .filters{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        width: 100%;
+        padding: 10px 0;
+        flex-direction: column;
+    }
+    .tax-switch{
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* footer */
+.f-info-links a{
+    text-decoration: none;
+    color: #222222;
+}
+
+.f-info-links a:hover{
+    text-decoration: underline;
+}
+
+.f-info-links, .f-info-socials{
+    width: 100%;
+}
+
+.f-info-socials i{
+    margin-right: 1rem;
+}
+
+.f-info{
+    height: 8rem;
+    background-color: #ebebeb;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-evenly;
+    align-items:center;
+    flex-direction: column;
+    text-align: center;
+}
+
+
+/* listing page */
+.card-img-top{
+    width: 100%;
+    object-fit: cover !important;
+    height: 15rem;
+    padding: 0.7rem;
+    border-radius: 1.5rem !important;
+}
+
+.listing-card{
+    border: none !important;
+    margin-bottom: 2rem ;
+}
+
+.row{
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+.card-body{
+    padding: 0 !important;
+}
+.card-text{
+    font-weight: 400 !important;
+}
+
+.listing-link{
+    text-decoration: none;
+}
+
+.card-img-overlay{
+    opacity: 0;
+}
+
+.card-img-overlay:hover{
+    opacity: 0.2 ;
+    background-color: white;
+}
+
+.add-btn{
+    background-color: brown !important;
+    border: none !important;
+}
+
+/* show page*/
+.show-img{
+    height: 30%vh;
+}
+
+.btns{
+    display: flex;
+}
+
+.show-card{
+    padding-left: 0;
+    padding-right: 0;
+}
+
+i{
+    margin-right: 0.5rem;
+    margin-top: 0.5rem;
+    font-size: 25px;
+}
+
+#map {
+    width: 100%;  /* Ensure full width */
+    max-width: 100%; /* Prevent unwanted scaling */
+    height: 400px; /* Set a reasonable height */
+    display: block; /* Ensure it's displayed properly */
+    margin: 0 auto; /* Center it if needed */
+    border-radius: 10px; /* Optional for aesthetics */
+    overflow: hidden; /* Prevents weird overlapping tiles */
+}
+

@@ -1,0 +1,129 @@
+<% layout("/layouts/boilerplate.ejs")%>
+    <div class="body">
+        
+        <div class="filters">
+            <div class="demo">
+                <button class="scroll-btn left" onclick="scrollFiltersLeft()">&#9665;</button>
+            <div class="scrollableFilters">
+
+                <div class="filter">
+                    <div><i class="fa-brands fa-canadian-maple-leaf"></i></div>
+                    <p>Amazing Views</p>
+                </div>
+                <div class="filter">
+                    <div><i class="fa-solid fa-fire"></i></div>
+                    <p>Trending</p>
+                </div>
+                <div class="filter">
+                    <div><i class="fa-solid fa-bed"></i></div>
+                    <p>Rooms</p>
+                </div>
+                <div class="filter">
+                    <div><i class="fa-solid fa-mountain-city"></i></div>
+                    <p>Iconic Cities</p>
+                </div>
+                <div class="filter">
+                    <div><i class="fa-solid fa-mountain-sun"></i></div>
+                    <p>Mountains</p>
+                </div>
+                <div class="filter">
+                    <div><i class="fa-brands fa-fort-awesome"></i></div>
+                    <p>Castels</p>
+                </div>
+                <div class="filter">
+                    <div><i class="fa-solid fa-snowflake"></i></div>
+                    <p>Arctic</p>
+                </div>
+                <div class="filter">
+                    <div><i class="fa-solid fa-tents"></i></div>
+                    <p>Camping</p>
+                </div>
+                <div class="filter">
+                    <div><i class="fa-solid fa-cow"></i></div>
+                    <p>Farms</p>
+                </div>
+                <div class="filter">
+                    <div><i class="fa-solid fa-person-swimming"></i></div>
+                    <p>Amazing Pools</p>
+                </div>
+                <div class="filter">
+                    <div><i class="fa-solid fa-igloo"></i></div>
+                    <p>Domes</p>
+                </div>
+                <div class="filter">
+                    <div><i class="fa-solid fa-ship"></i></div>
+                    <p>Boats</p>
+                </div>
+                <div class="filter">
+                    <div><i class="fa-solid fa-person-swimming"></i></div>
+                    <p>Amazing Pools</p>
+                </div>
+                <div class="filter">
+                    <div><i class="fa-solid fa-igloo"></i></div>
+                    <p>Domes</p>
+                </div>
+                <div class="filter">
+                    <div><i class="fa-solid fa-ship"></i></div>
+                    <p>Boats</p>
+                </div>
+
+            </div>
+            <button class="scroll-btn right" onclick="scrollFiltersRight()">&#9655;</button>
+        
+            </div>
+            <div class="tax-switch">
+                <div class="form-check-reverse form-switch">
+                    <input class="form-check-input" type="checkbox" role="switch" id="flexSwitchCheckDefault">
+                    <label class="form-check-label" for="flexSwitchCheckDefault">Display Total after Taxes</label>
+                  </div>
+            </div>
+        </div>      
+        
+        <div class="row row-cols-lg-4 row-cols-md-3 row-cols-sm-2 mt-3">
+            <% for(let listing of listings) { %>
+            <a href="/listings/<%= listing._id %>" class="listing-link">
+                <div class="card listing-card" >
+                    <img class="card-img-top" src="<%= listing.img.url%>" alt="listing_img">
+
+                    <div class="card-img-overlay"></div>
+                    <div class="card-body">
+                    <p class="card-text">
+                        <b><%= listing.title %></b><br>
+                        &#8377; <%= listing.price ? listing.price.toLocaleString("en-IN") : 'Price not available' %> /night <b class="tax-info" >&nbsp; &nbsp; +18% GST</b><br>
+                        <%= listing.desc %>
+                    </p>
+                    </div>
+                </div>
+            </a>
+            <% } %>
+        </div>  
+    </div>
+    <script>
+        let taxSwitch = document.getElementById("flexSwitchCheckDefault");
+        
+        taxSwitch.addEventListener("click", ( ) =>{
+            let tax_info = document.getElementsByClassName("tax-info");
+            for(info of tax_info){
+                if(info.style.display != "inline"){
+                    info.style.display = "inline";
+                }else{
+                    info.style.display = "none";
+                }
+            }
+        });
+
+        const scrollContainer = document.querySelector(".scrollableFilters");
+
+        function scrollFiltersLeft() {
+            scrollContainer.scrollBy({ left: -200, behavior: "smooth" });
+        }
+
+        function scrollFiltersRight() {
+            scrollContainer.scrollBy({ left: 200, behavior: "smooth" });
+        }
+    </script>
+
+
+
+
+

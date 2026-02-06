@@ -1,0 +1,52 @@
+<%- layout("/layouts/boilerplate") %>
+<body>
+    <div class="row">
+        <div class="col-8 offset-2">
+            <br>
+            <h3>Inspire people to explore your destination</h3>
+        <form method="post" action="/listings" class="needs-validation" novalidate enctype="multipart/form-data"><br>
+
+        <div class="md-3 mb-3">
+            <label for="listing[title]" class="form-lable">Title </label>
+            <input name="listing[title]" type="text" class="form-control" required>
+            <div class="valid-feedback">Title looks good!</div>
+        </div>
+        
+        <div class="md-3 mb-3">
+            <label for="listing[desc]" class="form-lable">Description </label>
+            <textarea name="listing[desc]" type="text" class="form-control" required></textarea>
+            <div class="invalid-feedback">Please enter the description for your listing</div>
+        </div>
+               
+        <div class="md-3 mb-3">
+            <label for="listing[img]" class="form-lable">Upload Image</label>
+            <input name="listing[img]" type="file" class="form-control">
+        </div>
+        
+
+        <div class="row">
+            <div class="md-3 col-md-4 mb-3">
+                <label for="listing[price]" class="form-lable">Price</label>
+                <input name="listing[price]" class="form-control" required>
+                <div class="invalid-feedback">Price should be valid!</div>
+            </div>
+
+            <div class="md-3 col-md-8 mb-3">
+                <label for="listing[country]" class="form-lable">Country </label>
+                <input name="listing[country]" type="text" class="form-control" required>
+                <div class="invalid-feedback">Please enter the country</div>
+            </div>
+        </div>
+        
+        
+        <div class="md-3 mb-3">
+            <label for="listing[location]" class="form-lable">Location </label>
+            <input name="listing[location]" type="text" class="form-control" required>
+            <div class="invalid-feedback">Please enter the location</div>
+        </div> <br> <br>
+        <button class="btn btn-dark add-btn">Create One!</button>
+    </form><br><br>
+        </div>
+    </div>
+    
+</body>
